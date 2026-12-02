@@ -71,7 +71,7 @@ function showBrief() {
   screen = 'brief'; $('.shutter').classList.remove('pulse');
   view().innerHTML = `<div class="brief">
     <span class="mono y" dir="ltr">VOICE_MEMO_047.m4a</span>
-    <div class="memo playing"><span class="play" aria-hidden="true">▶</span>
+    <div class="memo playing"><span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1 8 5 2.5 9z" fill="currentColor"/></svg></span>
       <div class="memo-body"><div class="row"><b>${esc(BRIEF.who)}</b><span class="mono dim" dir="ltr">${BRIEF.len}</span></div>
       <div class="wave" aria-hidden="true">${Array.from({ length: 34 }, (_, k) => `<i style="--h:${20 + ((k * 37) % 75)}%;--d:${(k % 7) * 0.08}s"></i>`).join('')}</div></div></div>
     <p class="tx" id="tx"></p>
@@ -218,7 +218,7 @@ function openReq(id) {
           <rect class="rs-bg" width="90" height="160"/><rect class="rs-slash" x="52" y="-10" width="12" height="190" transform="skewX(-23)"/>
           <g class="walker"><circle cx="45" cy="52" r="7"/><path d="M38 61h14l-2 34h-10z"/><path d="M40 95h4l-2 34h-4zM46 95h4l2 34h-4z" class="legs"/></g>
           <rect class="rs-floor" y="132" width="90" height="28"/></svg>${video}</div>
-        <span class="reel-rec mono" dir="ltr">● REC</span>
+        <span class="reel-rec mono" dir="ltr"><i class="dot"></i>REC</span>
         <span class="now" aria-live="assertive">الحين!</span>
         <span class="reel-cap" id="rcap"></span>
         <div class="reel-ui" id="rui"><span class="likes mono" dir="ltr">❤️ <b id="lk">0</b></span><div class="cmts" id="cm"></div></div>
@@ -237,7 +237,7 @@ function openReq(id) {
   if (d.type === 'swipe') {
     r.i = 0;
     body = `<p class="q">${esc(d.q)}</p><div class="idea-card" id="idea">${esc(d.ideas[0].t)}</div>
-      <div class="swipe-btns"><button type="button" class="btn-g" data-act="swipe" data-v="0">✕ متوقعة</button><button type="button" class="btn-y" data-act="swipe" data-v="1">✓ هذي!</button></div>
+      <div class="swipe-btns"><button type="button" class="btn-g" data-act="swipe" data-v="0">✕︎ متوقعة</button><button type="button" class="btn-y" data-act="swipe" data-v="1">✓︎ هذي!</button></div>
       <p class="dim small center" id="idx">فكرة ١ من ${ar(d.ideas.length)}</p>`;
   }
   const t = $('#task');
@@ -632,9 +632,9 @@ $('#app').innerHTML = `
         <div class="dial mono" aria-hidden="true">M A S P</div>
         <button type="button" class="hw mono" data-act="menu">MENU</button>
         <div class="dpad">
-          <button type="button" data-act="ok" aria-label="افتح أقدم طلب">◀</button>
+          <button type="button" data-act="ok" aria-label="افتح أقدم طلب"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M7.5 1 2 5l5.5 4z" fill="currentColor"/></svg></button>
           <button type="button" class="okb mono" data-act="ok">OK</button>
-          <button type="button" data-act="ok" aria-label="افتح أقدم طلب">▶</button>
+          <button type="button" data-act="ok" aria-label="افتح أقدم طلب"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1 8 5 2.5 9z" fill="currentColor"/></svg></button>
         </div>
         <button type="button" class="hw y-bg mono" data-act="power">POWER</button>
       </div>

@@ -210,7 +210,7 @@ function openReq(id) {
   if (d.type === 'reel') {
     r.got = r.got || 0;
     const n = d.clips || 3;
-    const video = d.video ? `<video src="${esc(d.video)}" autoplay muted loop playsinline onerror="this.remove()"></video>` : '';
+    const video = d.video ? `<video src="${esc(d.video)}" poster="/video/reel-poster.jpg" autoplay muted loop playsinline onerror="this.remove()"></video>` : '';
     body = `<div class="reel">
       <div class="reel-view cut0" id="rv">
         <div class="reel-bars">${Array.from({ length: n }, (_, k) => `<span><i id="rb${k}" style="width:${k < r.got ? 100 : 0}%"></i></span>`).join('')}</div>
@@ -301,6 +301,7 @@ function bindReel(r) {
     playing = true; b.disabled = true;
     $('#rq').textContent = 'الريل جاهز 🎬'; $('#rh').textContent = 'شوف وش صار…';
     rv.classList.add('playing');
+        const v = rv.querySelector('video'); if (v) { v.currentTime = 0; v.play(); }
     let cut = 0; const cap = $('#rcap');
     const showCut = () => { rv.classList.remove('cut0', 'cut1', 'cut2'); rv.classList.add('cut' + (cut % 3)); cap.innerHTML = `<span>${esc(d.captions[cut % d.captions.length])}</span>`; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop'); cut++; };
     showCut(); intervals.push(setInterval(showCut, 750));

@@ -434,7 +434,7 @@ document.addEventListener('keydown', (e) => {
 function introWanted() {
   if (/[?&]intro\b/.test(location.search)) return true;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  try { return !localStorage.getItem('gb-cam-intro'); } catch (e) { return true; }
+  return true;
 }
 
 function runIntro() {

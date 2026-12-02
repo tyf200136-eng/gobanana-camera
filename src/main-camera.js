@@ -437,6 +437,9 @@ function introWanted() {
   return true;
 }
 
+// مشهد البداية على الكمبيوتر: عرض الكاميرا بالبكسل
+const INTRO_WIDTH = 460;
+
 function runIntro() {
   const app = $('#app');
   showLock();
@@ -529,15 +532,16 @@ function runIntro() {
   // lens right behind the real screen
   const LX = lx(scr.left + scr.width / 2); const LY = ly(scr.top + scr.height / 2);
   const rr = Math.min(scr.width, scr.height) * 0.4; const f = rr / 198; const Z0 = D / 2;
-  tubeZ('i-l', LX, LY, Z0, Z0 + 44 * f, 175 * f, k(30));
-  tubeZ('i-rib', LX, LY, Z0 + 44 * f, Z0 + 220 * f, 188 * f, k(32));
-  tubeZ('i-l', LX, LY, Z0 + 220 * f, Z0 + 318 * f, 193 * f, k(32));
-  tubeZ('i-yel', LX, LY, Z0 + 318 * f, Z0 + 332 * f, 196 * f, k(32));
-  tubeZ('i-l', LX, LY, Z0 + 332 * f, Z0 + 378 * f, 198 * f, k(32), 'i-glass', `<span class="i-lensprint" style="font-size:${Math.max(9, 20 * f)}px">${esc(INTRO.lens)}</span>`);
+  const z = f;
+  tubeZ('i-l', LX, LY, Z0, Z0 + 44 * z, 175 * f, k(30));
+  tubeZ('i-rib', LX, LY, Z0 + 44 * z, Z0 + 220 * z, 188 * f, k(32));
+  tubeZ('i-l', LX, LY, Z0 + 220 * z, Z0 + 318 * z, 193 * f, k(32));
+  tubeZ('i-yel', LX, LY, Z0 + 318 * z, Z0 + 332 * z, 196 * f, k(32));
+  tubeZ('i-l', LX, LY, Z0 + 332 * z, Z0 + 378 * z, 198 * f, k(32), 'i-glass', `<span class="i-lensprint" style="font-size:${Math.max(9, 20 * f)}px">${esc(INTRO.lens)}</span>`);
   shadow.style.cssText = `left:${-W * 0.78}px;top:${-H * 0.93}px;width:${W * 1.55}px;height:${H * 1.87}px`;
 
   let p = 0; let dragging = false; let y0 = 0; let moved = 0; let state = 'idle';
-  const layout = () => { fitEl.style.transform = `scale(${Math.min(innerWidth * 0.46 / W, innerHeight * 0.34 / H)})`; };
+  const layout = () => { const s = Math.min(small ? Infinity : INTRO_WIDTH / W, innerWidth * 0.46 / W, innerHeight * 0.34 / H); fitEl.style.transform = `scale3d(${s},${s},${s})`; };
   const pose = (t) => {
     const e = 1 - t; const s = t * t * (3 - 2 * t);
     cam.style.transform = `translate3d(0,${-(H > W ? 0.12 : 0.3) * H * e}px,${160 * u * Math.sin(Math.PI * t)}px) rotateX(${-46 * (1 - s)}deg) rotateY(${180 * s}deg)`;

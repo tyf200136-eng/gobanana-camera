@@ -1,5 +1,8 @@
 import './camera.css';
-import { LAUNCH, GAME, INTRO, LOCK, BRIEF, PRAISE, PINGS, REQUESTS, END, OPEN } from './content.js';
+import * as C from './content.js';
+
+const { LAUNCH, GAME, LOCK, BRIEF, PRAISE, PINGS, REQUESTS, END, OPEN } = C;
+const INTRO = { hint: 'اسحب لفوق عشان تشغّلها', skip: 'تخطي', lens: 'GoB/ 24–70 · 1:2.8', ...(C.INTRO || {}) };
 
 /* helpers */
 const $ = (s) => document.querySelector(s);

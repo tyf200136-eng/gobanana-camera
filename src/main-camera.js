@@ -446,15 +446,15 @@ function runIntro() {
   app.style.visibility = 'hidden';
   const real = $('.cam');
   const r0 = real.getBoundingClientRect();
-  const W = Math.round(r0.width); const H = Math.round(r0.height);
+  const W = real.offsetWidth; const H = real.offsetHeight; const k0 = r0.width / W;
   const R = parseFloat(getComputedStyle(real).borderTopLeftRadius) || 40;
   const D = Math.round(Math.min(W, H) * 0.3);
   const u = Math.min(W, H) / 600;
   const small = Math.min(innerWidth, innerHeight) < 700;
   const scr = $('.screen').getBoundingClientRect();
   const ctl = $('.controls').getBoundingClientRect();
-  const lx = (x) => W / 2 - (x - r0.left);
-  const ly = (y) => (y - r0.top) - H / 2;
+  const lx = (x) => W / 2 - (x - r0.left) / k0;
+  const ly = (y) => (y - r0.top) / k0 - H / 2;
 
   const ov = document.createElement('div');
   ov.className = 'intro';
@@ -502,7 +502,7 @@ function runIntro() {
   copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
   copy.querySelectorAll('button').forEach((el) => { el.tabIndex = -1; });
   const cnt = copy.querySelector('.count b'); if (cnt) cnt.textContent = '47';
-  copy.style.cssText = 'width:100%;height:100%;box-shadow:none;pointer-events:none';
+  copy.style.cssText = 'width:100%;height:100%;box-shadow:none;pointer-events:none;transform:none';
   back.appendChild(copy);
   face('i-shell i-topf', W - 2 * R, D, `translate3d(0,${-H / 2}px,0) rotateX(90deg)`);
   face('i-shell i-bottom', W - 2 * R, D, `translate3d(0,${H / 2}px,0) rotateX(-90deg)`);
@@ -517,8 +517,8 @@ function runIntro() {
   const column = ctl.height > ctl.width;
   const gx = column ? lx(ctl.left + ctl.width / 2) : 0;
   const gy = column ? 10 * u : ly(ctl.top + ctl.height / 2);
-  const gw = column ? ctl.width + 20 * u : W - 2 * R;
-  const gh = column ? H - 2 * R : ctl.height + 16 * u;
+  const gw = column ? ctl.width / k0 + 20 * u : W - 2 * R;
+  const gh = column ? H - 2 * R : ctl.height / k0 + 16 * u;
   const gd = D * 0.6; const gz = D / 2 + gd / 2 - D * 0.2;
   box('i-grip', gx, gy, gz, gw, gh, gd);
   const side = column ? Math.sign(gx) || 1 : 1;
@@ -531,7 +531,7 @@ function runIntro() {
 
   // lens right behind the real screen
   const LX = lx(scr.left + scr.width / 2); const LY = ly(scr.top + scr.height / 2);
-  const rr = Math.min(scr.width, scr.height) * 0.4; const f = rr / 198; const Z0 = D / 2;
+  const rr = Math.min(scr.width, scr.height) / k0 * 0.4; const f = rr / 198; const Z0 = D / 2;
   const z = f;
   tubeZ('i-l', LX, LY, Z0, Z0 + 44 * z, 175 * f, k(30));
   tubeZ('i-rib', LX, LY, Z0 + 44 * z, Z0 + 220 * z, 188 * f, k(32));
@@ -541,7 +541,7 @@ function runIntro() {
   shadow.style.cssText = `left:${-W * 0.78}px;top:${-H * 0.93}px;width:${W * 1.55}px;height:${H * 1.87}px`;
 
   let p = 0; let dragging = false; let y0 = 0; let moved = 0; let state = 'idle';
-  const layout = () => { const s = Math.min(small ? Infinity : INTRO_WIDTH / W, innerWidth * 0.46 / W, innerHeight * 0.34 / H); fitEl.style.transform = `scale3d(${s},${s},${s})`; };
+  const layout = () => { const s = Math.min(matchMedia(PORTRAIT).matches ? Infinity : INTRO_WIDTH / W, innerWidth * 0.46 / W, innerHeight * 0.34 / H); fitEl.style.transform = `scale3d(${s},${s},${s})`; };
   const pose = (t) => {
     const e = 1 - t; const s = t * t * (3 - 2 * t);
     cam.style.transform = `translate3d(0,${-(H > W ? 0.12 : 0.3) * H * e}px,${160 * u * Math.sin(Math.PI * t)}px) rotateX(${-46 * (1 - s)}deg) rotateY(${180 * s}deg)`;
@@ -645,4 +645,12 @@ $('#app').innerHTML = `
     </div>
   </div>
 </div>`;
+const PORTRAIT = '(max-aspect-ratio: 4/5)';
+function fitCam() {
+  const c = $('.cam');
+  if (matchMedia(PORTRAIT).matches) { c.style.removeProperty('--k'); return; }
+  c.style.setProperty('--k', Math.min(1, (innerWidth - 48) / 960, (innerHeight - 48) / 600));
+}
+fitCam();
+addEventListener('resize', fitCam);
 if (introWanted()) runIntro(); else showLock();

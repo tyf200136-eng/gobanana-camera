@@ -1,0 +1,7 @@
+body{margin:0;background:#0B0B0B}
+a{color:#FFD600}a:hover{color:#fff}
+.mono{font-family:'Courier Prime',monospace;letter-spacing:.06em}
+.lat{font-family:Inter,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.tile:hover{border-color:#FFD600 !important}
+.key:hover{background:#2a2a2a !important}

@@ -648,8 +648,8 @@ $('#app').innerHTML = `
 const PORTRAIT = '(max-aspect-ratio: 4/5)';
 function fitCam() {
   const c = $('.cam');
-  if (matchMedia(PORTRAIT).matches) { c.style.removeProperty('--k'); return; }
-  c.style.setProperty('--k', Math.min(1, (innerWidth - 48) / 960, (innerHeight - 48) / 600));
+  if (matchMedia(PORTRAIT).matches) { c.style.removeProperty('--cam-scale'); return; }
+  c.style.setProperty('--cam-scale', Math.min(1, (innerWidth - 48) / 960, (innerHeight - 48) / 600));
 }
 function whenStyled(cb, t0 = performance.now()) {
   const c = $('.cam');

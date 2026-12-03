@@ -2,7 +2,7 @@ import './camera.css';
 import * as C from './content.js';
 
 const { LAUNCH, GAME, LOCK, BRIEF, PRAISE, PINGS, REQUESTS, END, OPEN } = C;
-const INTRO = { hint: 'اسحب لفوق عشان تشغّلها', skip: 'تخطي', lens: 'GoB/ 24–70 · 1:2.8', ...(C.INTRO || {}) };
+const INTRO = { hint: 'اسحب لفوق عشان تشغلها', skip: 'تخطي', lens: 'GoB/ 24–70 · 1:2.8', ...(C.INTRO || {}) };
 
 /* helpers */
 const $ = (s) => document.querySelector(s);
@@ -205,7 +205,7 @@ function openReq(id) {
     body = `<div class="lens"><div class="lens-media" id="lensimg" style="filter:blur(10px)"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scene}</svg>${photo}</div>
         <span class="af-box" id="afbox" aria-hidden="true"></span></div>
       <label class="focus-row"><span class="mono dim" dir="ltr">FOCUS</span><input type="range" min="0" max="100" value="${r.target > 50 ? 0 : 100}" id="focus" aria-label="الفوكس"></label>
-      <button type="button" class="btn-y shoot" data-act="shoot" disabled>صوّر 📸</button>`;
+      <button type="button" class="btn-y shoot" data-act="shoot" disabled>صور 📸</button>`;
   }
   if (d.type === 'reel') {
     r.got = r.got || 0;

@@ -651,6 +651,18 @@ function fitCam() {
   if (matchMedia(PORTRAIT).matches) { c.style.removeProperty('--k'); return; }
   c.style.setProperty('--k', Math.min(1, (innerWidth - 48) / 960, (innerHeight - 48) / 600));
 }
-fitCam();
+function whenStyled(cb, t0 = performance.now()) {
+  const c = $('.cam');
+  const ready = c && getComputedStyle(c).position === 'relative';
+  if (ready || performance.now() - t0 > 4000) return requestAnimationFrame(() => requestAnimationFrame(cb));
+  requestAnimationFrame(() => whenStyled(cb, t0));
+}
+function boot() {
+  fitCam();
+  if (introWanted()) runIntro();
+  else { $('#app').style.visibility = ''; showLock(); }
+}
+$('#app').style.visibility = 'hidden';
 addEventListener('resize', fitCam);
-if (introWanted()) runIntro(); else showLock();
+if (document.readyState === 'complete') whenStyled(boot);
+else addEventListener('load', () => whenStyled(boot), { once: true });
